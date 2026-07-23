@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "peaceful_picnics:block/picnic_basket" },
+    "facing=south": { "model": "peaceful_picnics:block/picnic_basket", "y": 180 },
+    "facing=west":  { "model": "peaceful_picnics:block/picnic_basket", "y": 270 },
+    "facing=east":  { "model": "peaceful_picnics:block/picnic_basket", "y": 90 }
+  }
+}

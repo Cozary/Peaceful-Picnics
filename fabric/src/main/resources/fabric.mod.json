@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "id": "${mod_id}",
+  "version": "${version_fabric}",
+  "name": "${mod_name}",
+  "description": "${description}",
+  "authors": [
+    "${mod_author}"
+  ],
+  "contact": {
+    "homepage": "https://fabricmc.net/",
+    "sources": "https://github.com/FabricMC/fabric-example-mod"
+  },
+  "license": "${license}",
+  "icon": "assets/peaceful_picnics/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "cozary.peacefulpicnics.PeacefulPicnicsFabric"
+    ]
+  },
+  "mixins": [
+    "peaceful_picnics.mixins.json",
+    {
+      "config": "peaceful_picnics.fabric.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=${fabric_loader_version}",
+    "fabric-api": "*",
+    "minecraft": "~${minecraft_version}",
+    "java": ">=${java_version}"
+  },
+  "suggests": {
+    "another-mod": "*"
+  },
+  "accessWidener": "peaceful_picnics.accesswidener"
+}
