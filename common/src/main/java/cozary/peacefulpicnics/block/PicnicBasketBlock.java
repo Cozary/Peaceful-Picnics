@@ -3,9 +3,10 @@ package cozary.peacefulpicnics.block;
 import cozary.peacefulpicnics.block.entity.PicnicBasketBlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.world.Containers;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
@@ -64,8 +65,18 @@ public class PicnicBasketBlock extends Block implements EntityBlock {
     public BlockState playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
         BlockEntity blockEntity = level.getBlockEntity(pos);
         if (blockEntity instanceof PicnicBasketBlockEntity picnicBasket) {
-            if (!level.isClientSide()) {
-                Containers.dropContents(level, pos, picnicBasket);
+            if (!level.isClientSide() && player.isCreative() && !picnicBasket.isEmpty()) {
+                ItemStack itemStack = new ItemStack(this);
+                itemStack.applyComponents(picnicBasket.collectComponents());
+                ItemEntity itemEntity = new ItemEntity(
+                        level,
+                        (double) pos.getX() + 0.5D,
+                        (double) pos.getY() + 0.5D,
+                        (double) pos.getZ() + 0.5D,
+                        itemStack
+                );
+                itemEntity.setDefaultPickUpDelay();
+                level.addFreshEntity(itemEntity);
             }
         }
         return super.playerWillDestroy(level, pos, state, player);
